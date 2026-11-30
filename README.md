@@ -5,7 +5,8 @@ to give Google Play Console as the developer website.
 
 - `index.html` - the studio page: both games, about, contact
 - `privacy/index.html` - privacy policy for the website itself; each game links its own policy
-- `img/` - favicon, OG share image, game icons and banners (web-sized WebP, exported from each
+- `img/` - favicons, the Blub sprite strip, wordmark and star tile, OG share image (the Blub
+  pieces come from `tools/brand.py` in `blubalab-marketing`), game icons and banners (web-sized WebP, exported from each
   game's store art)
 - `brand/` - Play Console developer-page assets: `blubalab-icon-512.png` (512x512 icon) and
   `blubalab-header-4096x2304.png` (header image)
