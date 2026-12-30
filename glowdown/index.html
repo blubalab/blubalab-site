@@ -20,8 +20,6 @@
 <style>
   :root {
     --bg: #0f0a0c;
-    --glow: #4a2812;
-    --halo: #ff8f2a40;
     --panel: #1c1416;
     --line: #35272a;
     --text: #fff4e2;
@@ -35,7 +33,7 @@
       .fuel {
         display: block;
         height: 4px;
-        background: linear-gradient(#ffd75e, #ff8a1f);
+        background: var(--accent);
         transform-origin: left;
         animation: burn linear both;
         animation-timeline: scroll();
@@ -53,37 +51,36 @@
   .clip {
     width: min(100%, 320px);
     justify-self: center;
-    border-radius: 32px;
+    border-radius: 20px;
     overflow: hidden;
-    border: 6px solid #000;
-    box-shadow: 0 0 0 1px var(--line), 0 0 110px 10px var(--halo);
+    border: 6px solid var(--line);
   }
 
   .fact { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px 72px; margin-bottom: 72px; }
   .fact:nth-of-type(even) img { order: 1; }
-  .fact img { width: 100%; border-radius: 28px; }
+  .fact img { width: 100%; border-radius: 10px; }
   .fact h2 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); }
   .fact p { color: var(--muted); font-size: 1.15rem; max-width: 28em; margin: 18px 0 0; }
 
   .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; margin: 40px 0 96px; }
   .shots figure { margin: 0; }
-  .shots img { width: 100%; border-radius: 20px; }
+  .shots img { width: 100%; border-radius: 10px; }
   .shots figcaption { color: var(--muted); font-size: 0.97rem; line-height: 1.5; margin-top: 14px; }
 
   .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
   .contact a {
-    background: var(--panel);
-    border-radius: 20px;
+    background: var(--accent);
+    border-radius: 10px;
     padding: 22px 26px;
-    color: var(--text);
+    color: #1d0f08;
     font-size: 1.15rem;
     font-weight: 700;
     text-decoration: none;
     overflow-wrap: anywhere;
     transition: background 0.2s;
   }
-  .contact a:hover { background: var(--line); }
-  .contact span { display: block; color: var(--muted); font-size: 0.92rem; font-weight: 400; }
+  .contact a:hover { background: #ffcb78; }
+  .contact span { display: block; font-size: 0.92rem; font-weight: 400; }
 
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 12px 72px; }

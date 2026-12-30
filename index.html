@@ -15,12 +15,14 @@
 <meta property="og:url" content="https://blubalab.com/">
 <meta property="og:image" content="https://blubalab.com/img/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0e1030">
+<meta name="theme-color" content="#14141b">
 <link rel="stylesheet" href="/style.css">
 <style>
-  .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px 64px; padding-block: 72px 88px; }
+  /* Pink from the studio's icon, ink from Blub's outline */
+  .band { background: #ff4092; color: #0d1040; margin-bottom: 72px; }
+  .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px 64px; padding-block: 48px; }
   .hero h1 { font-size: clamp(3.2rem, 9.5vw, 6.5rem); font-weight: 900; line-height: 0.98; letter-spacing: -0.045em; }
-  .hero p { color: var(--muted); font-size: 1.2rem; max-width: 30em; margin: 24px 0 0; }
+  .hero p { font-size: 1.2rem; font-weight: 500; max-width: 30em; margin: 24px 0 0; }
   /* blub-dance.png is 16 frames of 40x40, shown 8x */
   .blub {
     width: 320px;
@@ -35,11 +37,11 @@
   h2 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); margin-bottom: 28px; }
 
   .games { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .game { background: var(--panel); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+  .game { background: var(--panel); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
   .game .banner { width: 100%; aspect-ratio: 1024 / 500; object-fit: cover; }
   .game .body { padding: 26px 28px 28px; display: flex; flex-direction: column; flex: 1; }
   .game .title { display: flex; align-items: center; gap: 16px; }
-  .game .title img { width: 60px; height: 60px; border-radius: 15px; }
+  .game .title img { width: 60px; height: 60px; border-radius: 12px; }
   .game h3 { font-size: 1.45rem; }
   .game .genre { color: var(--muted); font-size: 0.95rem; }
   .game p { color: var(--muted); margin: 18px 0 22px; flex: 1; }
@@ -60,7 +62,7 @@
   .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
   .contact a {
     background: var(--panel);
-    border-radius: 20px;
+    border-radius: 10px;
     padding: 22px 26px;
     color: var(--text);
     font-size: 1.15rem;
@@ -73,7 +75,8 @@
   .contact span { display: block; color: var(--muted); font-size: 0.92rem; font-weight: 400; }
 
   @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; padding-block: 20px 64px; }
+    .hero { grid-template-columns: 1fr; padding-block: 12px 44px; }
+    .band { margin-bottom: 56px; }
     .blub { order: -1; width: 200px; height: 200px; background-size: 3200px 200px; margin: -28px 0 0 -28px; animation-name: dance-small; }
     .games, .first { grid-template-columns: 1fr; }
     section { padding-bottom: 64px; }
@@ -91,16 +94,17 @@
   </div>
 </header>
 
-<main class="wrap">
+<main>
 
-  <div class="hero">
+  <div class="band"><div class="wrap hero">
     <div>
       <h1>Games that glow.</h1>
       <p>Blubalab is one person making small games for phones. These are the ones so far.</p>
     </div>
     <div class="blub" role="img" aria-label="Blub, the Blubalab mascot, dancing with a game pad"></div>
-  </div>
+  </div></div>
 
+  <div class="wrap">
   <section id="games">
     <h2>Games</h2>
     <div class="games">
@@ -195,6 +199,7 @@
     </div>
   </section>
 
+</div>
 </main>
 
 <footer class="foot">

@@ -6,12 +6,11 @@
   font-display: swap;
 }
 :root {
-  --bg: #0e1030;
-  --glow: #2a2f86;
-  --panel: #191c4a;
-  --line: #2a2e68;
-  --text: #f2f4ff;
-  --muted: #b3b9e2;
+  --bg: #14141b;
+  --panel: #20202a;
+  --line: #34343f;
+  --text: #f5f5f7;
+  --muted: #b8b8c4;
   --accent: #84d0ff;
   --gold: #ffcc28;
 }
@@ -22,7 +21,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background: radial-gradient(1100px 620px at 72% -80px, var(--glow), transparent) no-repeat var(--bg);
+  background: var(--bg);
   color: var(--text);
   font: 400 1.0625rem/1.65 "Noto Sans", system-ui, sans-serif;
 }
@@ -37,9 +36,7 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; mar
   position: sticky;
   top: 0;
   z-index: 10;
-  background: color-mix(in srgb, var(--bg) 78%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: var(--bg);
 }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
 .brand { display: flex; align-items: center; gap: 12px; }
@@ -66,7 +63,7 @@ h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; mar
 .legal strong { color: var(--text); }
 .legal main a { overflow-wrap: anywhere; }
 .legal .updated { font-size: 0.92rem; margin-top: 0.8em; }
-.legal .box { background: var(--panel); border-radius: 16px; padding: 20px 24px; margin: 1.6em 0; }
+.legal .box { background: var(--panel); border-radius: 8px; padding: 20px 24px; margin: 1.6em 0; }
 .legal .box > :first-child { margin-top: 0; }
 .legal .box > :last-child { margin-bottom: 0; }
 .legal code { background: var(--panel); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; }
