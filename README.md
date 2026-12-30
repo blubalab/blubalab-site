@@ -3,8 +3,11 @@
 The studio's developer site, served by GitHub Pages at `https://blubalab.com`. This is the URL
 to give Google Play Console as the developer website.
 
-- `index.html` - the studio page: both games, about, contact
+- `index.html` - the studio page: the games, about, contact
 - `privacy/index.html` - privacy policy for the website itself; each game links its own policy
+- `glowdown/index.html` - Glowdown's page, the link in the social bios; on launch day swap the block marked
+  `LAUNCH DAY` for the store badge. Its pictures and clip are in `img/glowdown/`, cut from raw recordings
+  and shots of the game; `glowdown/privacy/` and `glowdown/terms/` are its policy and terms
 - `img/` - favicons, the Blub sprite strip, wordmark and star tile, OG share image (the Blub
   pieces come from `tools/brand.py` in `blubalab-marketing`), game icons and banners (web-sized WebP, exported from each
   game's store art)
