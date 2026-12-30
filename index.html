@@ -18,20 +18,16 @@
 <meta name="theme-color" content="#14141b">
 <link rel="stylesheet" href="/style.css">
 <style>
-  /* Pink from the studio's icon, ink from Blub's outline */
-  .band { background: #ff4092; color: #0d1040; margin-bottom: 72px; }
-  .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px 64px; padding-block: 48px; }
-  .hero h1 { font-size: clamp(3.2rem, 9.5vw, 6.5rem); font-weight: 900; line-height: 0.98; letter-spacing: -0.045em; }
-  .hero p { font-size: 1.2rem; font-weight: 500; max-width: 30em; margin: 24px 0 0; }
-  /* blub-dance.png is 16 frames of 40x40, shown 8x */
-  .blub {
-    width: 320px;
-    height: 320px;
-    background: url(/img/blub-dance.png) 0 0 / 5120px 320px no-repeat;
-    image-rendering: pixelated;
-    animation: dance 2s steps(16) infinite;
+  /* Five rooms of Glowdown's mine, drawn pixel for pixel: only whole multiples of 884x150 keep them square */
+  .mine { display: block; height: 450px; overflow: hidden; background: #09070b; }
+  .mine img { width: 2652px; height: 450px; max-width: none; margin-left: calc(50% - 1326px); image-rendering: pixelated; }
+  @media (min-width: 1700px) {
+    .mine { height: 600px; }
+    .mine img { width: 3536px; height: 600px; margin-left: calc(50% - 1768px); }
   }
-  @keyframes dance { to { background-position: -5120px 0; } }
+  .intro { padding-block: 40px 72px; }
+  .intro h1 { font-size: clamp(2.2rem, 5.4vw, 3.6rem); }
+  .intro p { color: var(--muted); font-size: 1.2rem; margin: 16px 0 0; }
 
   section { padding-bottom: 88px; scroll-margin-top: 88px; }
   h2 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); margin-bottom: 28px; }
@@ -46,7 +42,7 @@
   .game .genre { color: var(--muted); font-size: 0.95rem; }
   .game p { color: var(--muted); margin: 18px 0 22px; flex: 1; }
   .first { grid-column: 1 / -1; display: grid; grid-template-columns: 1.55fr 1fr; }
-  .first .banner { height: 100%; object-position: left; image-rendering: pixelated; }
+  .first .banner { height: 100%; image-rendering: pixelated; }
   .first .body { justify-content: center; }
   .first p { flex: none; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 0.97rem; font-weight: 600; }
@@ -75,14 +71,12 @@
   .contact span { display: block; color: var(--muted); font-size: 0.92rem; font-weight: 400; }
 
   @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; padding-block: 12px 44px; }
-    .band { margin-bottom: 56px; }
-    .blub { order: -1; width: 200px; height: 200px; background-size: 3200px 200px; margin: -28px 0 0 -28px; animation-name: dance-small; }
+    .mine { height: 300px; }
+    .mine img { width: 1768px; height: 300px; margin-left: calc(50% - 884px); }
+    .intro { padding-block: 28px 56px; }
     .games, .first { grid-template-columns: 1fr; }
     section { padding-bottom: 64px; }
   }
-  @keyframes dance-small { to { background-position: -3200px 0; } }
-  @media (prefers-reduced-motion: reduce) { .blub { animation: none; } }
 </style>
 </head>
 <body>
@@ -96,13 +90,17 @@
 
 <main>
 
-  <div class="band"><div class="wrap hero">
-    <div>
-      <h1>Games that glow.</h1>
-      <p>Blubalab is one person making small games for phones. These are the ones so far.</p>
-    </div>
-    <div class="blub" role="img" aria-label="Blub, the Blubalab mascot, dancing with a game pad"></div>
-  </div></div>
+  <a class="mine" href="/glowdown/" aria-label="Glowdown: see the game">
+    <picture>
+      <source srcset="/img/mine-still.webp" media="(prefers-reduced-motion: reduce)">
+      <img src="/img/mine.webp" width="884" height="150" alt="Glowdown in pixel art: Blub shouts at two skeletons in the old mine, with a crystal golem in the cave on the left and a lava king in the one on the right">
+    </picture>
+  </a>
+
+  <div class="wrap intro">
+    <h1>Blubalab makes small games for phones</h1>
+    <p>Up there is Glowdown, the next one. The rest are below.</p>
+  </div>
 
   <div class="wrap">
   <section id="games">
@@ -110,7 +108,7 @@
     <div class="games">
 
       <article class="game first">
-        <img class="banner" src="/img/glowdown-feature.webp" width="1024" height="500" alt="Glowdown: Blub in the Old Mine with two skeleton miners">
+        <img class="banner" src="/img/glowdown-camps.webp" width="1096" height="550" alt="Blub by the campfire in three worlds: the crystal caves, the lava depths and the ice grotto">
         <div class="body">
           <div class="title">
             <img src="/img/glowdown-icon.webp" width="256" height="256" alt="">

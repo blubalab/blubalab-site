@@ -69,18 +69,18 @@
 
   .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
   .contact a {
-    background: var(--accent);
+    background: var(--panel);
     border-radius: 10px;
     padding: 22px 26px;
-    color: #1d0f08;
+    color: var(--text);
     font-size: 1.15rem;
     font-weight: 700;
     text-decoration: none;
     overflow-wrap: anywhere;
     transition: background 0.2s;
   }
-  .contact a:hover { background: #ffcb78; }
-  .contact span { display: block; font-size: 0.92rem; font-weight: 400; }
+  .contact a:hover { background: var(--line); }
+  .contact span { display: block; color: var(--muted); font-size: 0.92rem; font-weight: 400; }
 
   @media (max-width: 760px) {
     .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 12px 72px; }
