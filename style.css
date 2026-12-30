@@ -1,0 +1,74 @@
+/* The same base on every Blubalab site; only the colours in :root differ. */
+@font-face {
+  font-family: "Noto Sans";
+  src: url(/fonts/noto-sans.woff) format("woff");
+  font-weight: 400 900;
+  font-display: swap;
+}
+:root {
+  --bg: #0e1030;
+  --glow: #2a2f86;
+  --panel: #191c4a;
+  --line: #2a2e68;
+  --text: #f2f4ff;
+  --muted: #b3b9e2;
+  --accent: #84d0ff;
+  --gold: #ffcc28;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: radial-gradient(1100px 620px at 72% -80px, var(--glow), transparent) no-repeat var(--bg);
+  color: var(--text);
+  font: 400 1.0625rem/1.65 "Noto Sans", system-ui, sans-serif;
+}
+main { flex: 1; }
+img, video { display: block; max-width: 100%; height: auto; }
+a { color: var(--accent); }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+h1, h2, h3 { line-height: 1.12; letter-spacing: -0.02em; text-wrap: balance; margin: 0; font-weight: 800; }
+.wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding-inline: 24px; }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: color-mix(in srgb, var(--bg) 78%, transparent);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+.brand { display: flex; align-items: center; gap: 12px; }
+.brand img { image-rendering: pixelated; }
+.brand .m { width: 32px; height: 32px; }
+.brand .w { width: 116px; }
+.top nav { display: flex; gap: 22px; }
+.top nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; font-weight: 600; }
+.top nav a:hover { color: var(--text); }
+.brand, .top nav a { flex: none; white-space: nowrap; }
+@media (max-width: 480px) { .brand .m { display: none; } .top nav { gap: 18px; } }
+
+.foot { margin-top: 96px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 32px; padding-block: 28px 40px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+.foot a { color: var(--muted); text-decoration: none; }
+.foot a:hover { color: var(--text); }
+
+/* Policies and terms */
+.legal main { width: 100%; max-width: 728px; margin: 0 auto; padding: 48px 24px 0; }
+.legal h1 { font-size: clamp(2rem, 6vw, 2.75rem); }
+.legal h2 { font-size: 1.3rem; margin-top: 2.2em; }
+.legal p, .legal li { color: var(--muted); }
+.legal strong { color: var(--text); }
+.legal main a { overflow-wrap: anywhere; }
+.legal .updated { font-size: 0.92rem; margin-top: 0.8em; }
+.legal .box { background: var(--panel); border-radius: 16px; padding: 20px 24px; margin: 1.6em 0; }
+.legal .box > :first-child { margin-top: 0; }
+.legal .box > :last-child { margin-bottom: 0; }
+.legal code { background: var(--panel); padding: 2px 6px; border-radius: 6px; font-size: 0.9em; }
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

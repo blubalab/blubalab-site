@@ -8,7 +8,9 @@ to give Google Play Console as the developer website.
 - `glowdown/index.html` - Glowdown's page, the link in the social bios; on launch day swap the block marked
   `LAUNCH DAY` for the store badge. Its pictures and clip are in `img/glowdown/`, cut from raw recordings
   and shots of the game; `glowdown/privacy/` and `glowdown/terms/` are its policy and terms
-- `img/` - favicons, the Blub sprite strip, wordmark and star tile, OG share image (the Blub
+- `style.css` - the base every page shares (type, top bar, footer, policy pages); the game sites carry
+  the same file with their own colours. `fonts/` holds Noto Sans, cut to Latin, with its licence
+- `img/` - favicons, the Blub sprite strip, wordmark, OG share image (the Blub
   pieces come from `tools/brand.py` in `blubalab-marketing`), game icons and banners (web-sized WebP, exported from each
   game's store art)
 - `brand/` - Play Console developer-page assets: `blubalab-icon-512.png` (512x512 icon) and

@@ -15,188 +15,115 @@
 <meta property="og:url" content="https://blubalab.com/glowdown/">
 <meta property="og:image" content="https://blubalab.com/img/glowdown/og.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#161a52">
+<meta name="theme-color" content="#0f0a0c">
+<link rel="stylesheet" href="/style.css">
 <style>
-  /* The studio page's palette and pieces, see /index.html */
   :root {
-    --sky-top: #161a52;
-    --navy: #0d1040;
-    --panel: #1d2370;
-    --edge: #3a46b4;
-    --text: #eef2ff;
-    --muted: #b6bfe8;
-    --dim: #7d87c4;
-    --light: #84d0ff;
-    --pink: #ff4092;
-    --pink-l: #ff96cd;
-    --gold: #ffcc28;
-    --px: 4px;
+    --bg: #0f0a0c;
+    --glow: #4a2812;
+    --halo: #ff8f2a40;
+    --panel: #1c1416;
+    --line: #35272a;
+    --text: #fff4e2;
+    --muted: #c9b6a6;
+    --accent: #ffb84a;
   }
-  * { box-sizing: border-box; }
-  body {
-    background:
-      url(/img/stars.png) 0 0 / 576px 576px repeat,
-      linear-gradient(var(--sky-top), var(--navy) 900px) no-repeat var(--navy);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    margin: 0;
-    line-height: 1.6;
-  }
-  a { color: var(--light); }
-  .wrap {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-  .pixel {
-    border: var(--px) solid var(--edge);
-    clip-path: polygon(
-      0 var(--px), var(--px) var(--px), var(--px) 0,
-      calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px),
-      100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%,
-      var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px)));
-  }
-  .pixel img, .pixel video { display: block; width: 100%; height: auto; }
-
-  .back {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    margin: 16px 0;
-    text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .back img { width: 32px; height: 32px; image-rendering: pixelated; }
-  .back:hover { color: var(--gold); }
-
-  /* Hero */
-  .hero {
-    display: grid;
-    gap: 28px;
-    justify-items: center;
-    text-align: center;
-    padding-bottom: 64px;
-  }
-  .hero h1 { margin: 0; line-height: 0; }
-  .hero h1 img { width: 348px; max-width: 100%; height: auto; } /* 174 px x 2 */
-  .hero p { margin: 0 auto; max-width: 420px; text-wrap: balance; }
-  .hero .text { background: #13174b; box-shadow: 0 0 12px 8px #13174b; margin-top: 20px; } /* keeps the stars out from under the words */
-  .hero .line { font-size: 1.1rem; }
-  .hero .store {
-    color: var(--gold);
-    font-size: 1.2rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-shadow: 3px 3px 0 var(--navy);
-    margin-top: 20px;
-  }
-  .hero .note { color: var(--muted); font-size: 0.92rem; }
-  .hero .clip { width: 100%; max-width: 300px; }
-  @media (min-width: 760px) {
-    .hero { grid-template-columns: 1fr 300px; align-items: center; padding-top: 8px; }
+  /* The lamp: full at the top of the page, out at the bottom */
+  .fuel { display: none; }
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .fuel {
+        display: block;
+        height: 4px;
+        background: linear-gradient(#ffd75e, #ff8a1f);
+        transform-origin: left;
+        animation: burn linear both;
+        animation-timeline: scroll();
+      }
+      @keyframes burn { to { transform: scaleX(0); } }
+    }
   }
 
-  section { padding-bottom: 64px; }
-  h2 {
-    font-size: 1rem;
-    font-weight: 900;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--pink-l);
-    text-shadow: 3px 3px 0 var(--navy);
-    text-align: center;
-    margin: 0 0 24px;
-  }
-  h2::before, h2::after {
-    content: "";
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background: var(--gold);
-    margin: 0 14px 0.18em;
-    box-shadow: 3px 3px 0 var(--navy);
+  .hero { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 48px; padding-block: 40px 112px; }
+  .hero h1 img { width: 522px; } /* 174 px x 3 */
+  .hero .line { font-size: clamp(1.2rem, 2.4vw, 1.45rem); line-height: 1.45; max-width: 25em; margin: 32px 0 0; }
+  .hero .store { color: var(--accent); font-size: clamp(1.4rem, 3vw, 1.8rem); font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; margin: 32px 0 0; }
+  .hero .note { color: var(--muted); margin: 6px 0 0; }
+
+  .clip {
+    width: min(100%, 320px);
+    justify-self: center;
+    border-radius: 32px;
+    overflow: hidden;
+    border: 6px solid #000;
+    box-shadow: 0 0 0 1px var(--line), 0 0 110px 10px var(--halo);
   }
 
-  .facts {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 28px;
-  }
-  .fact { background: var(--panel); }
-  .fact img { border-bottom: var(--px) solid var(--edge); }
-  .fact h3 { margin: 18px 22px 0; font-size: 1.3rem; line-height: 1.25; }
-  .fact p { color: var(--muted); font-size: 0.95rem; margin: 10px 22px 22px; }
+  .fact { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 32px 72px; margin-bottom: 72px; }
+  .fact:nth-of-type(even) img { order: 1; }
+  .fact img { width: 100%; border-radius: 28px; }
+  .fact h2 { font-size: clamp(1.9rem, 4.6vw, 3.1rem); }
+  .fact p { color: var(--muted); font-size: 1.15rem; max-width: 28em; margin: 18px 0 0; }
 
-  .shots {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-    gap: 20px 16px;
-  }
-  .shots figure { margin: 0; background: var(--panel); }
-  .shots img { border-bottom: var(--px) solid var(--edge); }
-  .shots figcaption { color: var(--muted); font-size: 0.9rem; line-height: 1.45; padding: 10px 12px 14px; }
+  .shots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px 20px; margin: 40px 0 96px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; border-radius: 20px; }
+  .shots figcaption { color: var(--muted); font-size: 0.97rem; line-height: 1.5; margin-top: 14px; }
 
-  .contact {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    max-width: 640px;
-    margin: 0 auto;
-  }
+  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
   .contact a {
-    display: block;
     background: var(--panel);
-    padding: 16px 20px;
-    text-decoration: none;
+    border-radius: 20px;
+    padding: 22px 26px;
     color: var(--text);
-    transition: transform 0.15s steps(3);
-  }
-  .contact a:hover { transform: translateY(-4px); border-color: var(--pink); }
-  .contact .label {
-    display: block;
-    color: var(--dim);
-    font-size: 0.8rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background 0.2s;
   }
-  .contact .value { color: var(--light); font-weight: 600; word-break: break-all; }
+  .contact a:hover { background: var(--line); }
+  .contact span { display: block; color: var(--muted); font-size: 0.92rem; font-weight: 400; }
 
-  footer {
-    text-align: center;
-    padding: 8px 24px 56px;
-    color: var(--dim);
-    font-size: 0.85rem;
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 40px; padding-block: 12px 72px; }
+    .hero > div:first-child { text-align: center; }
+    .hero h1 img { width: 348px; margin: 0 auto; }
+    .hero .line { margin: 20px auto 0; }
+    .hero .store { margin-top: 20px; }
+    .fact { grid-template-columns: 1fr; gap: 22px; margin-bottom: 56px; }
+    .fact:nth-of-type(even) img { order: 0; }
+    .fact p { margin-top: 10px; font-size: 1.0625rem; }
+    .shots { grid-template-columns: 1fr 1fr; gap: 28px 16px; margin-bottom: 72px; }
   }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--gold); }
-  footer .sep { margin: 0 0.6em; color: var(--edge); }
 </style>
 </head>
 <body>
 
-<main class="wrap">
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="m" src="/img/mark-32.png" width="32" height="32" alt=""><img class="w" src="/img/wordmark.png" width="58" height="9" alt="Blubalab"></a>
+    <nav><a href="/#games">All games</a><a href="#contact">Contact</a></nav>
+  </div>
+  <div class="fuel" aria-hidden="true"></div>
+</header>
 
-  <a class="back" href="/"><img src="/img/mark-32.png" alt="">&larr; blubalab.com</a>
+<main class="wrap">
 
   <div class="hero">
     <div>
       <h1><img src="/img/glowdown/logo.png" width="1392" height="816" alt="Glowdown: Mine Roguelite"></h1>
-      <div class="text">
       <p class="line">A pixel-art mine roguelite about a slime, a helmet lamp and the bad idea of going one floor deeper.</p>
 
-      <!-- LAUNCH DAY: replace the two lines between these comments with the badge (as on the studio page):
-      <a href="https://play.google.com/store/apps/details?id=com.blubalab.glowdown"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" height="90"></a>
+      <!-- LAUNCH DAY: replace the two lines between these comments with the badge:
+      <a href="https://play.google.com/store/apps/details?id=com.blubalab.glowdown"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="240"></a>
       Then "Coming to Google Play" also goes from the description at the top of this file and from the card in /index.html. -->
       <p class="store">Coming to Google Play</p>
       <p class="note">Android first. No date yet. When it's out, the button will be right here.</p>
       <!-- /LAUNCH DAY -->
-      </div>
     </div>
 
-    <div class="clip pixel">
+    <div class="clip">
       <video src="/img/glowdown/clip.mp4" poster="/img/glowdown/poster.webp" width="540" height="960" autoplay muted loop playsinline aria-label="Gameplay: Blub fights the yeti king, the magma drake, the great golem and a ghost train"></video>
     </div>
     <script>
@@ -213,78 +140,68 @@
     </script>
   </div>
 
-  <section>
-    <h2>Down there</h2>
-    <div class="facts">
-      <article class="fact pixel">
-        <img src="/img/glowdown/lamp.webp" width="720" height="672" loading="lazy" alt="Blub in a dim mine room full of gold, his lamp almost burned out">
-        <h3>The lamp is the clock</h3>
+    <article class="fact">
+      <img src="/img/glowdown/lamp.webp" width="1080" height="1120" loading="lazy" alt="Blub alone in a dark room of the mine, his lamp less than half full and burning red">
+      <div>
+        <h2>The lamp is the clock</h2>
         <p>It burns the whole time you're in the mine. Take the lift up before it dies and you keep everything. Stay too long and you keep half.</p>
-      </article>
-      <article class="fact pixel">
-        <img src="/img/glowdown/deep.webp" width="720" height="672" loading="lazy" alt="The king crab towering over Blub in the dark of the Flooded Shaft">
-        <h3>Deeper is darker, and richer</h3>
+      </div>
+    </article>
+    <article class="fact">
+      <img src="/img/glowdown/deep.webp" width="1080" height="1120" loading="lazy" alt="The king crab towering over Blub in the dark of the Flooded Shaft">
+      <div>
+        <h2>Deeper is darker, and richer</h2>
         <p>The good ore is further down. So is this crab. After every cleared floor you choose: the shaft down or the lift home.</p>
-      </article>
-      <article class="fact pixel">
-        <img src="/img/glowdown/shadow.webp" width="720" height="672" loading="lazy" alt="A pitch-black skeleton with red eyes walking towards Blub's light">
-        <h3>Shadows only mind the light</h3>
+      </div>
+    </article>
+    <article class="fact">
+      <img src="/img/glowdown/shadow.webp" width="1080" height="1120" loading="lazy" alt="Two pitch-black skeletons with red eyes at the edge of Blub's light">
+      <div>
+        <h2>Shadows only mind the light</h2>
         <p>Your pickaxe goes straight through them. Let them walk into your lamp, a torch or a flare, and they turn into something you can hit.</p>
-      </article>
-      <article class="fact pixel">
-        <img src="/img/glowdown/yeti.webp" width="720" height="672" loading="lazy" alt="The yeti king roaring, with arms of snow sweeping round the room">
-        <h3>Six worlds, twelve bosses</h3>
+      </div>
+    </article>
+    <article class="fact">
+      <img src="/img/glowdown/yeti.webp" width="1080" height="1120" loading="lazy" alt="The yeti king roaring over Blub in the Ice Grotto">
+      <div>
+        <h2>Six worlds, twelve bosses</h2>
         <p>An old mine, crystals, lava, a flooded shaft, ice and ghosts, with two bosses in each. The yeti king has four arms. I gave him two more, made of snow.</p>
-      </article>
-    </div>
-  </section>
+      </div>
+    </article>
 
-  <section>
-    <h2>And the rest</h2>
     <div class="shots">
-      <figure class="pixel">
-        <img src="/img/glowdown/skills.webp" width="720" height="1280" loading="lazy" alt="Choosing one of three skills: Ricochet, Fleet Feet, Quick Hands">
+      <figure>
+        <img src="/img/glowdown/skills.webp" width="1080" height="1380" loading="lazy" alt="Choosing one of three skills: Blazing Blast, Sharp Edge, Fleet Feet">
         <figcaption>One thumb. Move to dodge, stand still and Blub attacks. Pick skills on the way.</figcaption>
       </figure>
-      <figure class="pixel">
-        <img src="/img/glowdown/gear.webp" width="720" height="1280" loading="lazy" alt="The gear screen, Blub wearing a horned helmet">
-        <figcaption>Six rarities of gear. Blub wears what you find, horns included.</figcaption>
+      <figure>
+        <img src="/img/glowdown/gear.webp" width="1080" height="1380" loading="lazy" alt="The gear screen: Blub with a pickaxe, a helmet, a lamp and a backpack">
+        <figcaption>Six rarities of gear, and Blub wears what you find. Three alike merge into one better.</figcaption>
       </figure>
-      <figure class="pixel">
-        <img src="/img/glowdown/camp.webp" width="720" height="1280" loading="lazy" alt="The camp by the Old Mine, with a campfire">
+      <figure>
+        <img src="/img/glowdown/camp.webp" width="1080" height="1380" loading="lazy" alt="The camp by the Old Mine, with a campfire">
         <figcaption>Camp, between runs. Birds, quests, minigames and a fire.</figcaption>
       </figure>
-      <figure class="pixel">
-        <img src="/img/glowdown/town.webp" width="720" height="1280" loading="lazy" alt="The town street with the smith's workshop">
+      <figure>
+        <img src="/img/glowdown/town.webp" width="1080" height="1380" loading="lazy" alt="The town street with the smith at work">
         <figcaption>The townsfolk got lost in the mine. Get them out and they open their shops.</figcaption>
       </figure>
     </div>
-  </section>
 
-  <section>
-    <h2>Contact</h2>
+  <section id="contact">
     <div class="contact">
-      <a class="pixel" href="mailto:blubalab.games@gmail.com">
-        <span class="label">Email</span>
-        <span class="value">blubalab.games@gmail.com</span>
-      </a>
-      <a class="pixel" href="https://discord.gg/zZQFt7SgR9">
-        <span class="label">Community</span>
-        <span class="value">Join the Discord</span>
-      </a>
+      <a href="mailto:blubalab.games@gmail.com"><span>Email</span>blubalab.games@gmail.com</a>
+      <a href="https://discord.gg/zZQFt7SgR9"><span>Community</span>Join the Discord</a>
     </div>
   </section>
 
 </main>
 
-<footer>
-  <a href="/">Made by Blubalab</a>
-  <span class="sep">&middot;</span>
-  <a href="/glowdown/privacy/">Privacy Policy</a>
-  <span class="sep">&middot;</span>
-  <a href="/glowdown/terms/">Terms</a>
-  <span class="sep">&middot;</span>
-  <span style="white-space: nowrap">&copy; 2026 Blubalab</span>
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 Blubalab</span>
+    <nav><a href="/">Made by Blubalab</a><a href="/glowdown/privacy/">Privacy Policy</a><a href="/glowdown/terms/">Terms</a></nav>
+  </div>
 </footer>
 
 </body>

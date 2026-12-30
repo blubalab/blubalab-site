@@ -6,273 +6,110 @@
 <title>Blubalab</title>
 <meta name="description" content="Blubalab is a solo indie game developer, making Light Merge, Hexa Core: Awakening and Glowdown.">
 <link rel="canonical" href="https://blubalab.com/">
-<link rel="icon" href="img/favicon-16.png" sizes="16x16" type="image/png">
-<link rel="icon" href="img/mark-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="icon" href="/img/favicon-16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="/img/mark-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Blubalab">
 <meta property="og:description" content="Games that glow.">
 <meta property="og:url" content="https://blubalab.com/">
 <meta property="og:image" content="https://blubalab.com/img/og.png">
-<meta name="theme-color" content="#161a52">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e1030">
+<link rel="stylesheet" href="/style.css">
 <style>
-  /* Blub's palette, from tools/brand.py in blubalab-marketing */
-  :root {
-    --sky-top: #161a52;
-    --navy: #0d1040;
-    --panel: #1d2370;
-    --edge: #3a46b4;
-    --text: #eef2ff;
-    --muted: #b6bfe8;
-    --dim: #7d87c4;
-    --light: #84d0ff;
-    --pink: #ff4092;
-    --pink-l: #ff96cd;
-    --gold: #ffcc28;
-    --px: 4px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background:
-      url(img/stars.png) 0 0 / 576px 576px repeat,
-      linear-gradient(var(--sky-top), var(--navy) 900px) no-repeat var(--navy);
-    color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-    margin: 0;
-    line-height: 1.6;
-  }
-  a { color: var(--light); }
-  .wrap {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  /* A box with its corners stepped off, like a pixel-art window */
-  .pixel {
-    border: var(--px) solid var(--edge);
-    clip-path: polygon(
-      0 var(--px), var(--px) var(--px), var(--px) 0,
-      calc(100% - var(--px)) 0, calc(100% - var(--px)) var(--px), 100% var(--px),
-      100% calc(100% - var(--px)), calc(100% - var(--px)) calc(100% - var(--px)), calc(100% - var(--px)) 100%,
-      var(--px) 100%, var(--px) calc(100% - var(--px)), 0 calc(100% - var(--px)));
-  }
-
-  /* Hero */
-  header {
-    text-align: center;
-    padding: 48px 24px 56px;
-  }
-  /* blub-dance.png is 16 frames of 40x40, shown 5x */
+  .hero { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 24px 64px; padding-block: 72px 88px; }
+  .hero h1 { font-size: clamp(3.2rem, 9.5vw, 6.5rem); font-weight: 900; line-height: 0.98; letter-spacing: -0.045em; }
+  .hero p { color: var(--muted); font-size: 1.2rem; max-width: 30em; margin: 24px 0 0; }
+  /* blub-dance.png is 16 frames of 40x40, shown 8x */
   .blub {
-    width: 200px;
-    height: 200px;
-    margin: 0 auto;
-    background: url(img/blub-dance.png) 0 0 / 3200px 200px no-repeat;
+    width: 320px;
+    height: 320px;
+    background: url(/img/blub-dance.png) 0 0 / 5120px 320px no-repeat;
     image-rendering: pixelated;
     animation: dance 2s steps(16) infinite;
   }
-  @keyframes dance { to { background-position: -3200px 0; } }
-  .wordmark { margin: 18px 0 0; line-height: 0; }
-  .wordmark img {
-    width: 464px; /* 58 px x 8 */
-    max-width: 100%;
-    height: auto;
-    image-rendering: pixelated;
-    filter: drop-shadow(0 6px 0 rgba(0, 0, 0, 0.35));
-  }
-  .tagline {
-    color: var(--gold);
-    font-size: 1.2rem;
-    font-weight: 800;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    text-shadow: 3px 3px 0 var(--navy);
-    margin: 0.9em auto 0;
-  }
+  @keyframes dance { to { background-position: -5120px 0; } }
 
-  section { padding-bottom: 64px; }
-  h2 {
-    font-size: 1rem;
-    font-weight: 900;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--pink-l);
-    text-shadow: 3px 3px 0 var(--navy);
-    text-align: center;
-    margin: 0 0 24px;
-  }
-  h2::before, h2::after {
-    content: "";
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background: var(--gold);
-    margin: 0 14px 0.18em;
-    box-shadow: 3px 3px 0 var(--navy);
-  }
+  section { padding-bottom: 88px; scroll-margin-top: 88px; }
+  h2 { font-size: clamp(1.8rem, 4.5vw, 2.5rem); margin-bottom: 28px; }
 
-  /* Games */
-  .games {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 28px;
-  }
-  .game {
-    background: var(--panel);
-    display: flex;
-    flex-direction: column;
-    transition: transform 0.15s steps(3);
-  }
-  .game:hover { transform: translateY(-4px); }
-  .game .banner {
-    display: block;
-    width: 100%;
-    aspect-ratio: 1024 / 500;
-    object-fit: cover;
-    border-bottom: var(--px) solid var(--edge);
-  }
-  .game .body {
-    padding: 20px 22px 24px;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-  .game .title {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .game .title img {
-    width: 56px;
-    height: 56px;
-    border-radius: 14px;
-    flex: 0 0 auto;
-  }
-  .game h3 {
-    margin: 0;
-    font-size: 1.3rem;
-    line-height: 1.25;
-  }
-  .game .genre {
-    color: var(--light);
-    font-size: 0.85rem;
-  }
-  .game p {
-    color: var(--muted);
-    font-size: 0.95rem;
-    margin: 14px 0 18px;
-    flex: 1;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px 16px;
-  }
-  /* Google's badge PNG carries its own transparent padding, so the visible
-     button is a little smaller than this box. */
-  .actions .badge img {
-    display: block;
-    height: 62px;
-    width: auto;
-    margin: -8px -8px -8px -10px;
-  }
-  .actions .link {
-    font-size: 0.92rem;
-    font-weight: 600;
-    text-decoration: none;
-  }
-  .actions .link:hover { color: var(--gold); }
-  .soon {
-    display: inline-block;
-    font-size: 0.8rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--navy);
-    background: var(--gold);
-    padding: 6px 12px;
-    box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.2);
-  }
+  .games { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .game { background: var(--panel); border-radius: 28px; overflow: hidden; display: flex; flex-direction: column; }
+  .game .banner { width: 100%; aspect-ratio: 1024 / 500; object-fit: cover; }
+  .game .body { padding: 26px 28px 28px; display: flex; flex-direction: column; flex: 1; }
+  .game .title { display: flex; align-items: center; gap: 16px; }
+  .game .title img { width: 60px; height: 60px; border-radius: 15px; }
+  .game h3 { font-size: 1.45rem; }
+  .game .genre { color: var(--muted); font-size: 0.95rem; }
+  .game p { color: var(--muted); margin: 18px 0 22px; flex: 1; }
+  .first { grid-column: 1 / -1; display: grid; grid-template-columns: 1.55fr 1fr; }
+  .first .banner { height: 100%; object-position: left; image-rendering: pixelated; }
+  .first .body { justify-content: center; }
+  .first p { flex: none; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; font-size: 0.97rem; font-weight: 600; }
+  .actions a { text-decoration: none; }
+  .actions a:hover { text-decoration: underline; }
+  /* Google's badge PNG carries its own transparent padding */
+  .actions .badge { flex: none; margin-right: -10px; }
+  .actions .badge img { height: 66px; width: auto; max-width: none; margin: -10px 0 -10px -11px; }
+  .soon { color: var(--gold); flex-basis: 100%; }
 
-  /* About + contact */
-  .about {
-    text-align: center;
-    color: var(--muted);
-    max-width: 640px;
-    margin: 0 auto;
-  }
-  .contact {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    max-width: 640px;
-    margin: 0 auto;
-  }
+  .about { font-size: clamp(1.2rem, 2.6vw, 1.5rem); line-height: 1.5; max-width: 34em; margin: 0; }
+
+  .contact { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; }
   .contact a {
-    display: block;
     background: var(--panel);
-    padding: 16px 20px;
-    text-decoration: none;
+    border-radius: 20px;
+    padding: 22px 26px;
     color: var(--text);
-    transition: transform 0.15s steps(3);
-  }
-  .contact a:hover { transform: translateY(-4px); border-color: var(--pink); }
-  .contact .label {
-    display: block;
-    color: var(--dim);
-    font-size: 0.8rem;
+    font-size: 1.15rem;
     font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    transition: background 0.2s;
   }
-  .contact .value { color: var(--light); font-weight: 600; word-break: break-all; }
+  .contact a:hover { background: var(--line); }
+  .contact span { display: block; color: var(--muted); font-size: 0.92rem; font-weight: 400; }
 
-  /* Footer */
-  footer {
-    text-align: center;
-    padding: 8px 24px 56px;
-    color: var(--dim);
-    font-size: 0.85rem;
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; padding-block: 20px 64px; }
+    .blub { order: -1; width: 200px; height: 200px; background-size: 3200px 200px; margin: -28px 0 0 -28px; animation-name: dance-small; }
+    .games, .first { grid-template-columns: 1fr; }
+    section { padding-bottom: 64px; }
   }
-  footer .foot-mark {
-    display: block;
-    width: 64px;
-    height: 64px;
-    margin: 0 auto 14px;
-    image-rendering: pixelated;
-  }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--gold); }
-  footer .sep { margin: 0 0.6em; color: var(--edge); }
-
-  @media (prefers-reduced-motion: reduce) {
-    .blub { animation: none; }
-    html { scroll-behavior: auto; }
-  }
+  @keyframes dance-small { to { background-position: -3200px 0; } }
+  @media (prefers-reduced-motion: reduce) { .blub { animation: none; } }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="blub" role="img" aria-label="Blub, the Blubalab mascot, dancing with a game pad"></div>
-  <h1 class="wordmark"><img src="img/wordmark.png" alt="Blubalab"></h1>
-  <p class="tagline">Games that glow.</p>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img class="m" src="/img/mark-32.png" width="32" height="32" alt=""><img class="w" src="/img/wordmark.png" width="58" height="9" alt="Blubalab"></a>
+    <nav><a href="#games">Games</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  </div>
 </header>
 
 <main class="wrap">
+
+  <div class="hero">
+    <div>
+      <h1>Games that glow.</h1>
+      <p>Blubalab is one person making small games for phones. These are the ones so far.</p>
+    </div>
+    <div class="blub" role="img" aria-label="Blub, the Blubalab mascot, dancing with a game pad"></div>
+  </div>
 
   <section id="games">
     <h2>Games</h2>
     <div class="games">
 
-      <article class="game pixel">
-        <img class="banner" src="img/glowdown-feature.webp" alt="Glowdown">
+      <article class="game first">
+        <img class="banner" src="/img/glowdown-feature.webp" width="1024" height="500" alt="Glowdown: Blub in the Old Mine with two skeleton miners">
         <div class="body">
           <div class="title">
-            <img src="img/glowdown-icon.webp" alt="">
+            <img src="/img/glowdown-icon.webp" width="256" height="256" alt="">
             <div>
               <h3>Glowdown</h3>
               <span class="genre">Mine roguelite</span>
@@ -284,18 +121,18 @@
           </p>
           <div class="actions">
             <span class="soon">Coming to Google Play</span>
-            <a class="link" href="/glowdown/">Website</a>
-            <a class="link" href="/glowdown/privacy/">Privacy</a>
-            <a class="link" href="/glowdown/terms/">Terms</a>
+            <a href="/glowdown/">See the game</a>
+            <a href="/glowdown/privacy/">Privacy</a>
+            <a href="/glowdown/terms/">Terms</a>
           </div>
         </div>
       </article>
 
-      <article class="game pixel">
-        <img class="banner" src="img/light-merge-feature.webp" alt="Light Merge">
+      <article class="game">
+        <img class="banner" src="/img/light-merge-feature.webp" width="1024" height="500" alt="Light Merge: ten lights, from a Spark to a Supernova">
         <div class="body">
           <div class="title">
-            <img src="img/light-merge-icon.webp" alt="">
+            <img src="/img/light-merge-icon.webp" width="256" height="256" alt="">
             <div>
               <h3>Light Merge</h3>
               <span class="genre">Drop-and-merge puzzle</span>
@@ -307,21 +144,19 @@
             line.
           </p>
           <div class="actions">
-            <a class="badge" href="https://play.google.com/store/apps/details?id=com.blubalab.lightmerge">
-              <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play">
-            </a>
-            <a class="link" href="https://light-merge.blubalab.com/">Website</a>
-            <a class="link" href="https://light-merge.blubalab.com/privacy/">Privacy</a>
-            <a class="link" href="https://light-merge.blubalab.com/terms/">Terms</a>
+            <a class="badge" href="https://play.google.com/store/apps/details?id=com.blubalab.lightmerge"><img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" width="646" height="250" alt="Get it on Google Play"></a>
+            <a href="https://light-merge.blubalab.com/">Website</a>
+            <a href="https://light-merge.blubalab.com/privacy/">Privacy</a>
+            <a href="https://light-merge.blubalab.com/terms/">Terms</a>
           </div>
         </div>
       </article>
 
-      <article class="game pixel">
-        <img class="banner" src="img/hexa-core-feature.webp" alt="Hexa Core: Awakening">
+      <article class="game">
+        <img class="banner" src="/img/hexa-core-feature.webp" width="1024" height="500" alt="Hexa Core: Awakening">
         <div class="body">
           <div class="title">
-            <img src="img/hexa-core-icon.webp" alt="">
+            <img src="/img/hexa-core-icon.webp" width="256" height="256" alt="">
             <div>
               <h3>Hexa Core: Awakening</h3>
               <span class="genre">Logistics puzzle</span>
@@ -333,8 +168,8 @@
           </p>
           <div class="actions">
             <span class="soon">In closed testing</span>
-            <a class="link" href="https://hexa-core.blubalab.com/privacy/">Privacy</a>
-            <a class="link" href="https://hexa-core.blubalab.com/terms/">Terms</a>
+            <a href="https://hexa-core.blubalab.com/privacy/">Privacy</a>
+            <a href="https://hexa-core.blubalab.com/terms/">Terms</a>
           </div>
         </div>
       </article>
@@ -345,36 +180,28 @@
   <section id="about">
     <h2>About</h2>
     <p class="about">
-      Blubalab is me, a solo indie developer. Light Merge is out on Google Play,
-      Hexa Core: Awakening is in closed testing on Google Play, and more games are on the way, not only puzzles.
+      Blubalab is me, a solo indie developer. Light Merge is out on Google Play, Glowdown is coming
+      there next and Hexa Core: Awakening is in closed testing.
       I'm also learning sound and music design, so the games to come will sound like something
       I made, not something I picked.
     </p>
   </section>
 
-  <section id="contact">
+  <section id="contact" style="padding-bottom: 0">
     <h2>Contact</h2>
     <div class="contact">
-      <a class="pixel" href="mailto:blubalab.games@gmail.com">
-        <span class="label">Email</span>
-        <span class="value">blubalab.games@gmail.com</span>
-      </a>
-      <a class="pixel" href="https://discord.gg/zZQFt7SgR9">
-        <span class="label">Community</span>
-        <span class="value">Join the Discord</span>
-      </a>
+      <a href="mailto:blubalab.games@gmail.com"><span>Email</span>blubalab.games@gmail.com</a>
+      <a href="https://discord.gg/zZQFt7SgR9"><span>Community</span>Join the Discord</a>
     </div>
   </section>
 
 </main>
 
-<footer>
-  <img class="foot-mark" src="img/mark-32.png" alt="">
-  <a href="https://play.google.com/store/apps/developer?id=Blubalab">Blubalab on Google Play</a>
-  <span class="sep">&middot;</span>
-  <a href="/privacy/">Privacy Policy</a>
-  <span class="sep">&middot;</span>
-  &copy; 2026 Blubalab
+<footer class="foot">
+  <div class="wrap">
+    <span>&copy; 2026 Blubalab</span>
+    <nav><a href="https://play.google.com/store/apps/developer?id=Blubalab">Blubalab on Google Play</a><a href="/privacy/">Privacy Policy</a></nav>
+  </div>
 </footer>
 
 </body>
